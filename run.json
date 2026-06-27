@@ -1,0 +1,63 @@
+{
+  "command": "python3 run_ic_closure_jaccard.py",
+  "working_dir": "/home/user/research/hpo-ic-closure-jaccard",
+  "script": "run_ic_closure_jaccard.py",
+  "data_files": {
+    "phenotype.hpoa": {
+      "url": "https://purl.obolibrary.org/obo/hp/hpoa/phenotype.hpoa",
+      "version": "2026-06-23"
+    },
+    "phenotype_to_genes.txt": {
+      "url": "https://purl.obolibrary.org/obo/hp/hpoa/phenotype_to_genes.txt",
+      "version": "2026-06-23"
+    },
+    "hp.obo": {
+      "url": "https://purl.obolibrary.org/obo/hp.obo",
+      "version": "hp/releases/2026-06-23"
+    }
+  },
+  "seed": 42,
+  "split": "80/20 leave-disease-out disease-level split",
+  "python_version": "3.12",
+  "numpy_version": "2.5.0",
+  "environment": "CPU-only, 4 vCPU / 8 GB RAM, no GPU",
+  "wall_clock_seconds": 19.1,
+  "ic_corpus": "All disease types (OMIM+ORPHA+DECIPHER) in phenotype.hpoa, aspect=P, not-NOT",
+  "ic_formula": "IC(t) = -log2(freq(t) / N_diseases), N_diseases=12935",
+  "ldo_correction": "leave-disease-out applied per gene: remove unique contributions of each test disease from gene profile before scoring",
+  "flywheel_node": "2bb76e19-5587-504f-96f4-27c3ca5dd633",
+  "campaign_root": "23a0ab07-7efe-5683-aa96-8886749c682a",
+  "parent_nodes": [
+    {
+      "method": "Ancestor-Closure Jaccard",
+      "repo": "https://github.com/boxwheel/hpo-closure-jaccard-phenotype-gene",
+      "MRR": 0.1404,
+      "Hits@50": 0.3343
+    }
+  ],
+  "metrics": {
+    "MRR": 0.1506,
+    "Hits@1": 0.1007,
+    "Hits@5": 0.1925,
+    "Hits@10": 0.241,
+    "Hits@50": 0.397,
+    "n_test_diseases": 1340,
+    "n_candidate_genes": 5267,
+    "n_terms_after_expansion": 11920
+  },
+  "delta_vs_closure": {
+    "MRR": 0.0102,
+    "Hits@1": 0.0037,
+    "Hits@5": 0.0112,
+    "Hits@10": 0.0253,
+    "Hits@50": 0.0627
+  },
+  "delta_vs_exact_baseline": {
+    "MRR": 0.0339,
+    "Hits@1": 0.0268,
+    "Hits@5": 0.0403,
+    "Hits@10": 0.0417,
+    "Hits@50": 0.0477
+  },
+  "verdict": "GREEN — IC-weighted ancestor-closure Jaccard improves over both baselines on all metrics. MRR +29% vs exact-term baseline; Hits@50 regression (closure -4.3%) is reversed to +13.6%."
+}

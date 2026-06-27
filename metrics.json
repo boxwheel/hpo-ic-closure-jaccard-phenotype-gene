@@ -1,0 +1,78 @@
+{
+  "method": "IC-Weighted Ancestor-Closure Jaccard",
+  "ic_corpus": "phenotype.hpoa all disease types aspect-P no-NOT",
+  "data_version": "2026-06-23",
+  "seed": 42,
+  "n_train_diseases": 5356,
+  "n_test_diseases": 1340,
+  "n_candidate_genes": 5267,
+  "n_terms_after_expansion": 11920,
+  "ic_stats": {
+    "min": 0.0,
+    "max": 13.659000396728516,
+    "mean_nonzero": 10.3018,
+    "n_terms_with_ic_gt0": 11815
+  },
+  "elapsed_seconds": 19.1,
+  "metrics": {
+    "MRR": 0.1506,
+    "Hits@1": 0.1007,
+    "Hits@5": 0.1925,
+    "Hits@10": 0.241,
+    "Hits@50": 0.397
+  },
+  "closure_baseline_metrics": {
+    "MRR": 0.1404,
+    "Hits@1": 0.097,
+    "Hits@5": 0.1813,
+    "Hits@10": 0.2157,
+    "Hits@50": 0.3343
+  },
+  "exact_baseline_metrics": {
+    "MRR": 0.1167,
+    "Hits@1": 0.0739,
+    "Hits@5": 0.1522,
+    "Hits@10": 0.1993,
+    "Hits@50": 0.3493
+  },
+  "delta_vs_closure": {
+    "MRR": 0.0102,
+    "Hits@1": 0.0037,
+    "Hits@5": 0.0112,
+    "Hits@10": 0.0253,
+    "Hits@50": 0.0627
+  },
+  "delta_vs_exact": {
+    "MRR": 0.0339,
+    "Hits@1": 0.0268,
+    "Hits@5": 0.0403,
+    "Hits@10": 0.0417,
+    "Hits@50": 0.0477
+  },
+  "rank_distribution": {
+    "1": {
+      "count": 135,
+      "pct": 10.1
+    },
+    "2-5": {
+      "count": 123,
+      "pct": 9.2
+    },
+    "6-10": {
+      "count": 65,
+      "pct": 4.9
+    },
+    "11-50": {
+      "count": 209,
+      "pct": 15.6
+    },
+    "51-200": {
+      "count": 206,
+      "pct": 15.4
+    },
+    ">200": {
+      "count": 602,
+      "pct": 44.9
+    }
+  }
+}
